@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Start both HA VMs as soon as the Cato provider has assigned their serials. The secondary vSocket retries registration while the primary comes online.
+
 - Require Cato provider 2.1.0 or later in the 2.x series and assign both vSocket serials through the provider at site creation.
 - Support Cloud Router HA mode for new deployments and reuse assigned serials when upgrading an existing HA site.
 - Carry forward the NCC MVP single-vSocket option, GCP region lookup, and LAN VPC outputs. Reject in-place changes between single-vSocket and HA modes.

@@ -244,17 +244,6 @@ resource "google_compute_instance" "primary_vsocket" {
   })
 }
 
-# Cato assigns both serials up front. The primary VM still needs time to
-# boot and register before the secondary VM attempts registration.
-resource "time_sleep" "primary_vsocket_upgrade_delay" {
-  count           = var.ha ? 1 : 0
-  depends_on      = [google_compute_instance.primary_vsocket]
-  create_duration = "7m"
-  triggers = {
-    primary_instance_id = google_compute_instance.primary_vsocket.instance_id
-  }
-}
-
 # Secondary vSocket boot disk
 resource "google_compute_disk" "secondary_boot_disk" {
   count  = var.ha ? 1 : 0
@@ -269,7 +258,6 @@ resource "google_compute_disk" "secondary_boot_disk" {
 # Secondary vSocket VM Instance
 resource "google_compute_instance" "secondary_vsocket" {
   count        = var.ha ? 1 : 0
-  depends_on   = [time_sleep.primary_vsocket_upgrade_delay]
   name         = local.secondary_name
   machine_type = var.machine_type
   zone         = local.secondary_zone

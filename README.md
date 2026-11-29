@@ -10,7 +10,7 @@ The GCP HA feature is currently in early availability (EA) access, and requires 
 
 ## Provider-managed HA
 
-For a new deployment, the Cato provider assigns both vSocket serials as part of site creation. The module uses those serials for the two GCP VMs and waits for the primary to boot before it starts the secondary. Set `ha = false` to deploy only the primary VM.
+For a new deployment, the Cato provider assigns both vSocket serials as part of site creation. The two GCP VMs can start as soon as their serials are available. Cato requires the primary to register first. If the secondary reaches Cato first, it retries registration while the primary comes online. Set `ha = false` to deploy only the primary VM.
 
 Use Cato provider `>= 2.1.0, < 3.0.0` with [provider-managed vSocket HA creation](https://github.com/catonetworks/terraform-provider-cato/commit/1a1a1c1). Until a release includes that change, use a local build of the provider feature branch. Configure credentials on the root Cato provider. The module's `token`, `account_id`, and `baseurl` inputs are retained for callers upgrading from older versions.
 
@@ -189,7 +189,6 @@ No modules.
 | [google_network_connectivity_policy_based_route.route_skip_socket](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/network_connectivity_policy_based_route) | resource |
 | [terraform_data.deployment_mode](https://developer.hashicorp.com/terraform/language/resources/terraform-data) | resource |
 | [terraform_data.validate_existing_site](https://developer.hashicorp.com/terraform/language/resources/terraform-data) | resource |
-| [time_sleep.primary_vsocket_upgrade_delay](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/sleep) | resource |
 | [time_sleep.site_destroy_delay](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/sleep) | resource |
 | [cato_accountSnapshotSite.deployment](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/data-sources/accountSnapshotSite) | data source |
 | [cato_sites.deployment](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/data-sources/sites) | data source |

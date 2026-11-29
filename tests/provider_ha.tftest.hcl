@@ -43,10 +43,10 @@ run "provider_managed_ha" {
   assert {
     condition = (
       length(google_compute_instance.secondary_vsocket) == 1 &&
-      length(time_sleep.primary_vsocket_upgrade_delay) == 1 &&
+      google_compute_instance.primary_vsocket.name == "test-site-vsocket-primary" &&
       length(cato_wan_interface.wan) == 0
     )
-    error_message = "HA must create a secondary VM and keep the primary boot delay, with the default WAN bandwidth."
+    error_message = "HA must create both VMs with the default WAN bandwidth."
   }
 }
 
@@ -94,10 +94,9 @@ run "single_socket" {
   assert {
     condition = (
       cato_socket_site.gcp-site.secondary_vsocket == null &&
-      length(google_compute_instance.secondary_vsocket) == 0 &&
-      length(time_sleep.primary_vsocket_upgrade_delay) == 0
+      length(google_compute_instance.secondary_vsocket) == 0
     )
-    error_message = "Single-socket mode must omit the HA settings, VM, and registration delay."
+    error_message = "Single-socket mode must omit the HA settings and secondary VM."
   }
 }
 

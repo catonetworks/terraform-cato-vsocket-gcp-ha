@@ -1,10 +1,5 @@
 # Preserve the addresses of existing HA infrastructure when adding non-HA mode.
 moved {
-  from = time_sleep.primary_vsocket_upgrade_delay
-  to   = time_sleep.primary_vsocket_upgrade_delay[0]
-}
-
-moved {
   from = google_compute_disk.secondary_boot_disk
   to   = google_compute_disk.secondary_boot_disk[0]
 }
