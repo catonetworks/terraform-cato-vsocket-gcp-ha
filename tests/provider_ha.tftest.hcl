@@ -56,7 +56,7 @@ run "cloud_router" {
 
   variables {
     configure_cloud_router_bgp = true
-    boot_disk_image            = "projects/test-images/global/images/test-vsocket-image-v28-0-1"
+    boot_disk_image            = "projects/test-images/global/images/test-vsocket-boot-image"
     load_balancer_ip           = "10.1.3.7"
     lan_firewall_rule_name     = null
   }

@@ -14,7 +14,7 @@ For a new deployment, the Cato provider assigns both vSocket serials as part of 
 
 Use Cato provider `>= 2.1.0, < 3.0.0` with [provider-managed vSocket HA creation](https://github.com/catonetworks/terraform-provider-cato/commit/1a1a1c1). Until a release includes that change, use a local build of the provider feature branch. Configure credentials on the root Cato provider. The module's `token`, `account_id`, and `baseurl` inputs are retained for callers upgrading from older versions.
 
-Set `configure_cloud_router_bgp = true` for a new HA site using Cloud Router peering. For a fresh deployment, pass the exact, approved GCP v28 image to `boot_disk_image` to boot both VMs from v28. The [Cato GCP HA guide](https://knowledge.catonetworks.com/docs/configuring-high-availability-ha-for-gcp-vsocket-sites-using-terraform) lists the supported firmware minimums. Use the [NCC wrapper](https://github.com/catonetworks/terraform-cato-vsocket-gcp-ha-ncc-mesh) to configure the Google Cloud and Cato BGP peers.
+Set `configure_cloud_router_bgp = true` for a new HA site using Cloud Router peering. For a fresh deployment, set `boot_disk_image` to the exact GCP image approved for the features you enable. The [Cato GCP HA guide](https://knowledge.catonetworks.com/docs/configuring-high-availability-ha-for-gcp-vsocket-sites-using-terraform) lists the supported firmware minimums. Use the [NCC wrapper](https://github.com/catonetworks/terraform-cato-vsocket-gcp-ha-ncc-mesh) to configure the Google Cloud and Cato BGP peers.
 
 For an existing deployment, keep its configured `boot_disk_image` when adopting this configuration. Changing the source image can replace the boot disks and their VMs. Review the plan before applying an image change.
 
@@ -64,9 +64,9 @@ variable "baseurl" {}
 variable "token" {}
 variable "account_id" {}
 
-variable "vsocket_v28_image" {
+variable "vsocket_boot_disk_image" {
   type        = string
-  description = "Approved v28 boot image in projects/PROJECT/global/images/IMAGE_NAME format"
+  description = "Approved vSocket boot image in projects/PROJECT/global/images/IMAGE_NAME format"
 }
 
 # GCP/Cato vsocket HA Module
@@ -76,7 +76,7 @@ module "vsocket-gcp-ha-vnet" {
   site_description = "<Cato-Site-Description>"
   region           = var.region
   ha               = true # default; set false for non-HA
-  boot_disk_image  = var.vsocket_v28_image
+  boot_disk_image  = var.vsocket_boot_disk_image
 
   subnet_mgmt_cidr = "10.3.1.0/24"
   subnet_wan_cidr  = "10.3.2.0/24"
