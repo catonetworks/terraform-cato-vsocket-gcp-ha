@@ -56,6 +56,7 @@ run "cloud_router" {
 
   variables {
     configure_cloud_router_bgp = true
+    boot_disk_image            = "projects/test-images/global/images/test-vsocket-image-v28-0-1"
     load_balancer_ip           = "10.1.3.7"
     lan_firewall_rule_name     = null
   }
@@ -66,6 +67,14 @@ run "cloud_router" {
       cato_socket_site.gcp-site.secondary_vsocket.load_balancer_ip == "10.1.3.7"
     )
     error_message = "Cloud Router mode and the explicit load balancer address must reach the provider."
+  }
+
+  assert {
+    condition = (
+      google_compute_disk.primary_boot_disk.image == var.boot_disk_image &&
+      google_compute_disk.secondary_boot_disk[0].image == var.boot_disk_image
+    )
+    error_message = "Both vSocket disks must use the explicitly pinned image."
   }
 }
 
