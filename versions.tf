@@ -6,7 +6,7 @@ terraform {
     }
     cato = {
       source  = "catonetworks/cato"
-      version = ">= 0.0.88"
+      version = ">= 2.1.0, < 3.0.0"
     }
     time = {
       source  = "hashicorp/time"
